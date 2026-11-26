@@ -5,7 +5,16 @@ En lysdiod blinkar varje halv sekund. Kortet skriver samtidigt "PÅ" och "AV" ti
 
 ![Koppling](koppling.svg)
 
+Strömmen går i en sluten ring: **D1 → lysdiod → motstånd → GND**. Motståndet skyddar lampan. Lysdioden funkar bara åt ett håll: **långa benet mot D1**.
+
 **Du behöver:** NodeMCU (Plusivo), lysdiod, 330 Ω motstånd, kopplingsplatta, 1 sladd, USB-kabel.
+
+## Kom igång
+1. Installera **Arduino IDE** från arduino.cc.
+2. **File → Preferences**: klistra in Boards Manager-URL:en (se tabellen).
+3. **Boards Manager**: sök `esp8266` och installera.
+4. Koppla in kortet med USB och välj **Board** och **Port** under **Tools**.
+5. Öppna `blink.ino` och klicka på **pilen (→)** för att ladda upp.
 
 ## Mikroprocessor
 **ESP8266** (på ett NodeMCU-kort) med inbyggt WiFi.
@@ -24,6 +33,7 @@ void loop()  { }   // körs om och om igen
 ```
 
 ## Portinitialisering
+Görs i `setup()`. Här bestämmer man vad pinnarna ska göra.
 ```cpp
 pinMode(D1, OUTPUT);   // D1 blir en utgång som kan ge ström
 Serial.begin(115200);  // startar kontakten med datorn
@@ -43,5 +53,6 @@ delay(500);
 
 ## Tips
 - Lyser inget? Vänd på lysdioden (långa benet mot D1).
-- Ingen port? Byt USB-kabel eller installera CH340-drivrutinen.
+- Kolla att sladden sitter på samma pinne som i koden (**D1**).
+- Ingen port? Koppla in kortet först, byt USB-kabel eller installera CH340-drivrutinen.
 - Snabbare blink? Ändra `500` till `100`.
